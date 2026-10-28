@@ -1,0 +1,16 @@
+# @package _global_
+
+eval_period: 500
+
+batch_size: 32
+num_epochs: 25000  # Here, how many epoch gt would make
+
+noise_std: 0.0
+num_steps_train: 2 # splits up dataset into <small sub-trajectories
+
+distill_mode: "ic_only"
+regenerate_every: 10
+savename: "iconly"
+
+wandb:
+  name: iconly_2step

@@ -1,0 +1,20 @@
+# @package _global_
+
+eval_period: 500
+
+batch_size: 32 
+num_epochs: 25000
+
+noise_std: 1
+noise_steps: 10
+num_steps_train: 2  # splits up dataset into <small sub-trajectories
+distill_mode: "trex"
+
+savename: "trex"
+regenerate_every: 1000
+orig_loss_weight: 1
+trex_n_steps: 100
+start_everywhere: False
+save_trex_trajs: false  # if true, saves trajectory segments to best_ckpt_dir
+wandb:
+  name: trex

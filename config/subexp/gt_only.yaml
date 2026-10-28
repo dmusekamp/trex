@@ -1,0 +1,16 @@
+# @package _global_
+
+eval_period: 500
+
+batch_size: 32
+num_epochs: 25000   
+
+noise_std: 0.0
+num_steps_train:  2 # splits up dataset into <small sub-trajectories
+
+distill_mode: "gt_only"
+batch_loss_mode: "fully_autoregressive" # fully_autoregressive, n_step, curriculum
+savename: "gtonly"
+
+wandb:
+  name: gtonly

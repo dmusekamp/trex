@@ -1,0 +1,42 @@
+dataset: fluids.incompressible.PiecewiseConstants
+data_path: data
+
+# Size of the fine-tuning dataset
+num_trajectories: 4
+
+ckpt_path: "ckpt"
+
+seed: 20
+
+eval_period: 20
+
+batch_size: 128
+num_epochs: 100
+
+noise_std: 0.001
+teacher_ckpt_path: null # uses standard path if null
+teacher_type: "L" # size of the fine-tuned Poseidon teacher: "T", "B" or "L"
+teacher_savename: null # optional savename suffix for teacher ckpt path (e.g. from finetune_poseidon --savename)
+
+mask_rho: true # mask the density (rho) channel for incompressible datasets to prevent AR drift
+
+distill_mode: "gt_only"
+num_steps_train: 1 # splits up dataset into small sub-trajectories
+batch_loss_mode: "fully_autoregressive" # fully_autoregressive, n_step, curriculum
+max_grad_norm: null # gradient clipping, null to disable
+
+wandb:
+  project: eq-dist-pde
+  group: test
+  name: gt_only_tfno
+
+student: "TFNO_small" # TFNO_small, FNO, FNO_big or UNet2D
+
+optimizer:
+  _target_: torch.optim.Adam
+  lr: 0.001
+
+scheduler:
+  _target_: torch.optim.lr_scheduler.CosineAnnealingLR
+  T_max: ${num_epochs}
+  eta_min: 1e-6

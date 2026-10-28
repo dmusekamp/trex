@@ -1,0 +1,16 @@
+# @package _global_
+
+eval_period: 500
+
+batch_size: 32
+num_epochs: 25000   
+
+noise_std: 0.0
+num_steps_train:  2 # splits up dataset into  small sub-trajectories
+
+distill_mode: "feat_relational"
+feature_loss_weight: 0.001
+savename: "relational"
+
+wandb:
+  name: relational
