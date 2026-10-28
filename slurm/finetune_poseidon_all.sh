@@ -5,10 +5,10 @@ set -euo pipefail
 mkdir -p slurm_logs
 
 DATASETS=(
-    "fluids.compressible.RiemannKelvinHelmholtz"
+    "fluids.incompressible.PiecewiseConstants"
 )
-SEEDS=(0)
-NUM_TRAJECTORIES_LIST=(4 8 16 32)
+SEEDS=(20)
+NUM_TRAJECTORIES_LIST=(4)
 MODEL_TYPES=("L")
 
 for dataset in "${DATASETS[@]}"; do
