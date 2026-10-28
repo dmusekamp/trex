@@ -2,6 +2,7 @@
 
 Code for the paper ["Distillation of Foundation Models for Time-dependent PDEs"](https://arxiv.org/abs/2608.11937) (NeurIPS 2026).
 
+![TREX overview](overview.svg)
 
 ## Code Structure
 
